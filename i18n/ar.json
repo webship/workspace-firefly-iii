@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  "` runs a command of its console in the web container,": "` يشغّل أمرًا من وحدة التحكم الخاصة به في حاوية الويب،",
+  "` says what the site is; `--artisan": "` يعرض ما هو الموقع؛ `--artisan",
+  "` sets up webship-js with the personal finance step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات المالية الشخصية؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-firefly-iii-project.sh": "`bash cmd-firefly-iii-project.sh",
+  "`bash cmd-tools-firefly-iii-artisan.sh": "`bash cmd-tools-firefly-iii-artisan.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "in a DDEV project of type php with the public docroot (PHP 8.5, nginx, MariaDB, each container capped at 1 GB) at https://": "في مشروع DDEV من النوع php بجذر الويب public (PHP 8.5 وnginx وMariaDB، وكل حاوية محدودة بـ 1 GB) على https://",
+  "Firefly III": "Firefly III",
+  "A builder for personal finance sites of Firefly III (the release, with the default accounts and their made-up starting money), and its own console": "منشئ لمواقع المالية الشخصية على Firefly III (الإصدار، مع الحسابات الافتراضية وأموالها الابتدائية المختلقة)، ووحدة التحكم الخاصة به"
+}

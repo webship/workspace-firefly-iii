@@ -1,0 +1,111 @@
+{
+  "name": "@webship.co/workspace-firefly-iii",
+  "version": "1.0.0",
+  "description": "Firefly III for Webship Workspace: the builder (`cmd-firefly-iii-project.sh`, a personal finance site from the release source through Composer, set up with its own database steps, and with --add-users the default accounts of the step pack with their made-up starting money) and the console tool that runs the application's own commands and daily job in its container in every sites folder, the default accounts, the personal finance step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-firefly-iii.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "firefly-iii",
+    "label": "Firefly III",
+    "summary": "A builder for personal finance sites of Firefly III (the release, with the default accounts and their made-up starting money), and its own console",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-firefly-iii-project.sh",
+        "commands/cmd-tools-firefly-iii-artisan.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-firefly-iii.sh"
+      ],
+      "args": [
+        "scripts/args/arg-firefly-iii.sh",
+        "scripts/args/arg-firefly-iii-artisan.sh"
+      ],
+      "machine": [
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/firefly-iii-site-builder.md",
+        "ai/agents/firefly-iii-tester.md"
+      ],
+      "skills": [
+        "ai/skills/firefly-iii-scenarios"
+      ],
+      "commands": [
+        "ai/commands/firefly-iii-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/firefly-iii-build-and-test.md",
+        "ai/prompts/firefly-iii-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/firefly-iii.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.16",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
