@@ -87,7 +87,7 @@ test('the accounts are made by the test data tool in the web container, the pass
   assert.match(recorded, /ddev exec WEBSHIP_TEST_ACCOUNTS='administrator:owner,member:' WEBSHIP_TEST_PASSWORD_FILE=\.webship-test-password php webship-test-setup\.php users/);
   assert.doesNotMatch(recorded, /dD\.123123ddd/, 'no password on a command line');
   assert.doesNotMatch(r.stdout, /dD\.123123ddd/, 'no password in the output');
-  assert.deepStrictEqual(fs.readFileSync(stdin, 'utf8').split('\n').filter(Boolean), ['600', 'dD.123123ddd'], 'the file is the owner\'s only, and holds the password');
+  assert.deepStrictEqual(fs.readFileSync(stdin, 'utf8').split('\n').filter(Boolean), ['600', 'dD.123123ddd.123123'], 'the file is the owner\'s only, and holds the password');
   assert.ok(!fs.existsSync(path.join(p.dir, '.webship-test-password')), 'the file is deleted after');
 });
 
@@ -145,7 +145,7 @@ test('the testing hook adds the pack, the tags, the browser messages and the use
   assert.match(cucumber, /'node_modules\/webship-js\/tests\/step-definitions\/\*\*\/\*\.js',.*\n\s+'node_modules\/@webship-js\/firefly-iii-steps\/tests\/step-definitions\/\*\*\/\*\.js',/, 'the pack after webship-js');
   assert.match(cucumber, /tags: process\.env\.CUCUMBER_TAGS \|\| 'not @wip and not @must-fail and not @first-run',/);
   assert.match(cucumber, /ignore: "invalid source: 'https:\/\/'\|status of 404"/, 'the browser messages every page of the site causes');
-  assert.match(cucumber, /administrator: \{ email: process\.env\.CMS_ADMINISTRATOR_EMAIL \|\| 'administrator@example\.com', password: process\.env\.CMS_ADMINISTRATOR_PASSWORD \|\| 'dD\.123123ddd' \},/);
+  assert.match(cucumber, /administrator: \{ email: process\.env\.CMS_ADMINISTRATOR_EMAIL \|\| 'administrator@example\.com', password: process\.env\.CMS_ADMINISTRATOR_PASSWORD \|\| 'dD\.123123ddd\.123123' \},/);
   assert.match(cucumber, /member: \{ email: process\.env\.CMS_MEMBER_EMAIL \|\| 'member@example\.com'/);
   assert.match(cucumber, /process\.env\.LAUNCH_URL \|\| 'https:\/\/site1\.ddev\.site'/, 'the address of the site');
   const feature = fs.readFileSync(path.join(p.dir, 'tests', 'features', 'site.feature'), 'utf8');

@@ -36,7 +36,7 @@ function set_firefly_iii_users() {
   for user in "${users[@]}" ; do
     printf -v "user_${user}_name" '%s' "${user}" ;
     printf -v "user_${user}_mail" '%s' "${user}@example.com" ;
-    printf -v "user_${user}_password" '%s' 'dD.123123ddd' ;
+    printf -v "user_${user}_password" '%s' 'dD.123123ddd.123123' ;
   done
   user_administrator_role='owner';
   user_member_role='';

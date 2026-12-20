@@ -72,7 +72,8 @@ claims, the same as `bash cmd-tools-add-users.sh mymoney firefly-iii` and `bash 
 | `administrator` | `administrator@example.com` | owner (the first account: the system settings) |
 | `member` | `member@example.com` | none: its own money only |
 
-Each account signs in by its email address, with the password of the workspace's other default lists, and starts with
+Each account signs in by its email address, with the workspace's shared password made long enough for the site (16
+characters or more), and starts with
 an everyday account (€1,500.00), a savings account (€500.00) and a cash wallet. Every amount is made up.
 
 ## Rules

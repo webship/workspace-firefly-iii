@@ -165,10 +165,9 @@ bash cmd-tools-firefly-iii-artisan.sh fireflysite --cancel-users                
 | `administrator` | `administrator@example.com` | owner | `administrator` |
 | `member` | `member@example.com` | none | `member` |
 
-Each account signs in by its email address with the password of the workspace's other default lists, and starts with
-an everyday account (€1,500.00), a savings account (€500.00) and a cash wallet; every amount is made up. The site's own
-forms take passwords of 16 characters or more; the build sets these, so the shorter shared password signs in all the
-same. They are written by the step pack's test data tool, run in the web container; the password goes in a file only
+Each account signs in by its email address with the workspace's shared password made long enough for the site (its own
+forms take passwords of 16 characters or more; the step pack's accounts have the same one), and starts with an
+everyday account (€1,500.00), a savings account (€500.00) and a cash wallet; every amount is made up. They are written by the step pack's test data tool, run in the web container; the password goes in a file only
 its owner reads, which is deleted right after (never on a command line). **Cancel** removes every account but the
 owner's, with its money. They are for local sites and for tests.
 
